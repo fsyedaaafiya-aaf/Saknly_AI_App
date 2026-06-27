@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Saknly</title>
+<style>
+
+:root{
+  --emerald:#0b6b54;
+  --deep:#071b18;
+  --cream:#fff8ea;
+  --gold:#ffd166;
+  --aqua:#7df2d1;
+  --rose:#ff7aa8;
+  --lav:#d8c6ff;
+  --sky:#dff7ff;
+  --soft:#6d7f78;
+  --white:#ffffff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  background:
+    radial-gradient(circle at 10% 5%,rgba(255,209,102,.55),transparent 28%),
+    radial-gradient(circle at 88% 18%,rgba(125,242,209,.45),transparent 30%),
+    linear-gradient(135deg,#fff9ec,#eafbf4 48%,#ecf3ff);
+  color:var(--deep);
+  display:flex;
+  justify-content:center;
+  padding:18px;
+}
+.app{
+  width:min(430px,100%);
+  min-height:900px;
+  border-radius:44px;
+  overflow:hidden;
+  background:linear-gradient(180deg,#fffefa,#f7fffb);
+  box-shadow:0 35px 100px rgba(7,27,24,.28);
+  border:9px solid #061b17;
+  position:relative;
+}
+.header{
+  padding:34px 24px 82px;
+  color:white;
+  background:
+    radial-gradient(circle at 18% 12%,rgba(255,209,102,.95),transparent 24%),
+    radial-gradient(circle at 86% 12%,rgba(125,242,209,.75),transparent 25%),
+    linear-gradient(135deg,#064a3c,#0b6b54 55%,#07372f);
+  position:relative;
+}
+.header:after{
+  content:"";
+  position:absolute;
+  left:-20%;
+  right:-20%;
+  bottom:-42px;
+  height:86px;
+  background:#fffefa;
+  border-radius:50% 50% 0 0;
+  opacity:.98;
+}
+.badge{
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:#0d6b4f;
+  margin:0 0 8px;
+}
+h1{
+  font-size:54px;
+  margin:0;
+  letter-spacing:-2px;
+  position:relative;
+  z-index:1;
+}
+.header p{
+  color:#e8fff3;
+  margin:8px 0 0;
+  font-size:16px;
+  position:relative;
+  z-index:1;
+}
+.ai-chip{
+  position:absolute;
+  right:24px;
+  top:30px;
+  width:60px;
+  height:60px;
+  background:rgba(255,255,255,.95);
+  color:#0b6b54;
+  border-radius:22px;
+  display:grid;
+  place-items:center;
+  font-weight:1000;
+  box-shadow:0 16px 30px rgba(0,0,0,.18);
+  z-index:2;
+}
+.hero{
+  margin:-54px 18px 16px;
+  background:rgba(255,255,255,.82);
+  backdrop-filter:blur(18px);
+  border-radius:32px;
+  padding:22px;
+  box-shadow:0 18px 45px rgba(7,27,24,.13);
+  display:flex;
+  gap:14px;
+  align-items:center;
+  border:1px solid rgba(255,255,255,.9);
+  position:relative;
+  z-index:4;
+}
+.hero h2{font-size:27px;line-height:1.05;margin:4px 0;letter-spacing:-.6px}
+.hero p{color:var(--soft);line-height:1.35;margin:8px 0 0}
+.orb{
+  width:76px;
+  height:76px;
+  border-radius:28px;
+  background:
+    radial-gradient(circle at 30% 20%,#fff,transparent 28%),
+    linear-gradient(135deg,#ffe69a,#a7ffe5);
+  display:grid;
+  place-items:center;
+  font-size:38px;
+  flex:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 12px 26px rgba(11,107,84,.16);
+}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 18px 14px}
+.quick button{
+  border:0;
+  background:linear-gradient(180deg,#fff,#f7fffb);
+  border-radius:25px;
+  padding:14px 8px;
+  box-shadow:0 12px 24px rgba(7,27,24,.08);
+  font-size:24px;
+  font-weight:900;
+  color:var(--deep);
+  cursor:pointer;
+  border:1px solid #eef6ef;
+}
+.quick span{display:block;font-size:12px;margin-top:4px}
+main{padding:0 18px 112px}
+.screen{display:none;animation:fade .25s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.title{font-size:18px;margin:12px 4px}
+.card,.glass,.scan,.place,.profile,.impact{
+  background:rgba(255,255,255,.92);
+  border:1px solid rgba(235,244,238,.95);
+  border-radius:30px;
+  padding:18px;
+  margin:13px 0;
+  box-shadow:0 16px 38px rgba(7,27,24,.09);
+}
+.feature{display:flex;align-items:center;gap:14px;cursor:pointer;transition:.18s ease}
+.feature:hover{transform:translateY(-3px)}
+.feature h3{margin:0;font-size:22px}
+.feature p{margin:5px 0 0;color:#5d7067}
+.feature .arrow{margin-left:auto;font-size:28px;font-weight:900}
+.emoji{
+  width:60px;
+  height:60px;
+  border-radius:23px;
+  background:white;
+  display:grid;
+  place-items:center;
+  font-size:30px;
+  box-shadow:inset 0 0 0 1px #00000008,0 8px 20px rgba(0,0,0,.06);
+}
+.green{background:linear-gradient(135deg,#dcfff0,#ffffff 70%)}
+.blue{background:linear-gradient(135deg,#e1f7ff,#ffffff 70%)}
+.pink{background:linear-gradient(135deg,#ffe9f1,#ffffff 70%)}
+.impact{
+  background:
+    radial-gradient(circle at 0% 0%,rgba(255,209,102,.55),transparent 30%),
+    linear-gradient(135deg,#08382f,#0b6b54);
+  color:white;
+}
+.impact h3{margin-top:0}
+.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.impact-grid div{
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:18px;
+  text-align:center;
+  padding:12px 4px;
+}
+.impact-grid b{display:block;color:white}
+.impact-grid small{color:#d9fff0;font-size:11px}
+.back{
+  border:0;
+  background:#eafaf1;
+  color:var(--emerald);
+  font-weight:900;
+  border-radius:17px;
+  padding:10px 14px;
+  cursor:pointer;
+}
+.soft{color:var(--soft);line-height:1.4}
+h2{font-size:30px;margin:16px 0 8px;letter-spacing:-.5px}
+.scan-frame{
+  height:158px;
+  border-radius:27px;
+  background:
+    radial-gradient(circle at 20% 20%,rgba(255,209,102,.8),transparent 25%),
+    linear-gradient(135deg,#082b25,#0b6b54);
+  display:grid;
+  place-items:center;
+  color:white;
+  font-weight:1000;
+  font-size:22px;
+  position:relative;
+  overflow:hidden;
+}
+.scan-line{
+  position:absolute;
+  left:0;
+  right:0;
+  height:3px;
+  background:#b9ffd5;
+  box-shadow:0 0 18px #b9ffd5;
+  animation:scan 2s infinite;
+}
+@keyframes scan{0%{top:14%}50%{top:86%}100%{top:14%}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.chips span{
+  background:#e8f8ee;
+  color:var(--emerald);
+  border-radius:999px;
+  padding:9px 12px;
+  font-weight:900;
+}
+.btn{
+  width:100%;
+  border:0;
+  background:linear-gradient(135deg,#0b6b54,#0e8f6e);
+  color:white;
+  font-weight:1000;
+  border-radius:20px;
+  padding:15px;
+  font-size:15px;
+  cursor:pointer;
+  box-shadow:0 12px 25px rgba(11,107,84,.22);
+}
+.btn.dark{background:linear-gradient(135deg,#10231c,#23463a)}
+.nutri{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.nutri div{background:#f1faf4;border-radius:17px;padding:10px;text-align:center}
+.nutri b{display:block;color:var(--emerald);font-size:18px}
+.nutri small{font-size:11px}
+.activity{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.activity button{
+  border:0;
+  background:
+    radial-gradient(circle at 20% 15%,rgba(255,209,102,.55),transparent 30%),
+    linear-gradient(135deg,#10231c,#0b6b54);
+  color:white;
+  border-radius:22px;
+  padding:18px 8px;
+  font-weight:1000;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 12px 24px rgba(7,27,24,.12);
+}
+.place{
+  background:
+    radial-gradient(circle at 0% 0%,rgba(125,242,209,.28),transparent 33%),
+    linear-gradient(135deg,#f5fff8,#eef7ff);
+}
+.place-head{display:flex;justify-content:space-between;align-items:center}
+.place h3{margin:0}
+.place p{margin:5px 0;color:var(--soft)}
+.status{
+  background:linear-gradient(135deg,#0eb879,#18ce87);
+  color:white;
+  border-radius:999px;
+  padding:8px 12px;
+  font-weight:900;
+}
+.pulse{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pulse div{background:white;border-radius:17px;padding:12px;font-weight:800;font-size:14px}
+.profile{display:flex;align-items:center;gap:12px}
+.profile-img{
+  width:64px;
+  height:64px;
+  border-radius:24px;
+  background:linear-gradient(135deg,#fff3cf,#e5fff2);
+  display:grid;
+  place-items:center;
+  font-size:32px;
+}
+.profile h3{margin:0}
+.profile p{margin:5px 0;color:var(--soft);font-size:14px}
+.profile button{
+  margin-left:auto;
+  border:0;
+  background:linear-gradient(135deg,#0b6b54,#0e8f6e);
+  color:white;
+  border-radius:17px;
+  padding:12px;
+  font-weight:900;
+  cursor:pointer;
+}
+.bottom{
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:12px 14px 18px;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(18px);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  border-top:1px solid #e8f0eb;
+}
+.bottom button{
+  border:0;
+  background:#f5faf7;
+  color:var(--deep);
+  border-radius:21px;
+  padding:10px 4px;
+  font-size:21px;
+  cursor:pointer;
+}
+.bottom span{display:block;font-size:11px;font-weight:900;margin-top:3px}
+.welcome-screen{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 12% 8%,rgba(255,209,102,.95),transparent 25%),
+    radial-gradient(circle at 85% 12%,rgba(125,242,209,.75),transparent 28%),
+    linear-gradient(135deg,#062922,#0b6b54 58%,#061c18);
+  z-index:20;
+  color:white;
+  padding:36px 24px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.logo-mark{
+  width:88px;
+  height:88px;
+  border-radius:32px;
+  background:rgba(255,255,255,.96);
+  color:#0d6b4f;
+  display:grid;
+  place-items:center;
+  font-size:44px;
+  box-shadow:0 18px 40px #0004;
+}
+.welcome-screen h1{font-size:58px;margin:18px 0 8px}
+.welcome-screen p{color:#d8ffe9;line-height:1.45;font-size:16px}
+.role-box{
+  background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:30px;
+  padding:17px;
+  backdrop-filter:blur(14px);
+  box-shadow:0 18px 40px rgba(0,0,0,.12);
+}
+.role-box h3{margin:0 0 12px}
+.roles{display:grid;gap:10px}
+.roles button{
+  border:0;
+  border-radius:19px;
+  padding:14px;
+  background:white;
+  color:#0d6b4f;
+  font-weight:1000;
+  text-align:left;
+  cursor:pointer;
+}
+.start-btn{
+  border:0;
+  border-radius:23px;
+  padding:17px;
+  width:100%;
+  background:white;
+  color:#0d6b4f;
+  font-weight:1000;
+  font-size:17px;
+  cursor:pointer;
+  box-shadow:0 14px 28px rgba(0,0,0,.18);
+}
+.login-note{text-align:center;font-size:12px;color:#cffff0}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <section id="welcomeScreen" class="welcome-screen">
+    <div>
+      <div class="logo-mark">🏡</div>
+      <h1>Saknly</h1>
+      <p>Smarter living, stronger communities. An AI companion for people living alone.</p>
+    </div>
+
+    <div class="role-box">
+      <h3>Continue as</h3>
+      <div class="roles">
+        <button onclick="selectRole('Student')">🎓 Student / Young Professional</button>
+        <button onclick="selectRole('Elder')">👵 Elderly Resident</button>
+        <button onclick="selectRole('Community Member')">🤝 Community Member</button>
+      </div>
+    </div>
+
+    <div>
+      <button class="start-btn" onclick="startApp()">Get Started</button>
+      <p class="login-note">Prototype login: role selection only. Full version will use verified accounts.</p>
+    </div>
+  </section>
+
+  <div class="header">
+    <h1>Saknly</h1>
+    <p>Smarter living, stronger communities.</p>
+    <div class="ai-chip">AI</div>
+  </div>
+  <section class="hero">
+    <div>
+      <p class="badge">Your living companion</p>
+      <h2>Living alone shouldn’t feel lonely.</h2>
+      <p>AI-powered support for food, activity matching, and community exchange.</p><p id="roleText" style="font-weight:900;color:#0d6b4f;margin-top:10px">Welcome guest 👋</p>
+    </div>
+    <div class="orb">🏡</div>
+  </section>
+  <section class="quick">
+    <button onclick="go('nourish')">🍳<span>Cook</span></button>
+    <button onclick="go('connect')">🚶<span>Walk</span></button>
+    <button onclick="go('exchange')">❤️<span>Exchange</span></button>
+  </section>
+  <main>
+    <section id="home" class="screen active">
+      <h3 class="title">Core Features</h3>
+      <div class="card feature green" onclick="go('nourish')"><div class="emoji">🥗</div><div><h3>Nourish</h3><p>Scan ingredients, get healthy recipes and nutrition.</p></div><div class="arrow">→</div></div>
+      <div class="card feature blue" onclick="go('connect')"><div class="emoji">🌳</div><div><h3>Connect</h3><p>Find activity buddies and nearby live community spaces.</p></div><div class="arrow">→</div></div>
+      <div class="card feature pink" onclick="go('exchange')"><div class="emoji">🤝</div><div><h3>Exchange</h3><p>Students and elders share skills, stories and support.</p></div><div class="arrow">→</div></div>
+      <div class="impact"><h3>Why this matters</h3><div class="impact-grid"><div><b>Eat</b><small>healthier</small></div><div><b>Save</b><small>money</small></div><div><b>Meet</b><small>people</small></div><div><b>Share</b><small>support</small></div></div></div>
+    </section>
+    <section id="nourish" class="screen">
+      <button class="back" onclick="go('home')">← Home</button><h2>🍳 AI Smart Pantry</h2>
+      <div class="scan"><div class="scan-frame"><div class="scan-line"></div>📷 Fridge Scan</div><p class="soft">AI detected:</p><div class="chips"><span>Eggs</span><span>Rice</span><span>Chicken</span><span>Tomato</span></div><button class="btn" onclick="recipe()">Generate balanced meal</button></div>
+      <div id="recipe" class="glass soft">Tap the button to see the AI meal suggestion.</div>
+
+      <div class="glass">
+        <h3>Not cooking today?</h3>
+        <p>If you do not have ingredients or do not feel like cooking, Saknly suggests healthy nearby meal options based on your goal.</p>
+        <button class="btn" onclick="restaurants()">Find healthy nearby options</button>
+        <div id="restaurants"></div>
+      </div>
+
+      <div class="glass"><h3>Missing Ingredient</h3><p>You are missing <b>onion</b>. Request it instead of buying a full pack.</p><button class="btn dark" onclick="ingredient()">Request nearby</button><div id="ingredient"></div></div>
+    </section>
+    <section id="connect" class="screen">
+      <button class="back" onclick="go('home')">← Home</button><h2>🚶 Community Connect</h2><p class="soft">Choose an activity. AI finds someone nearby with the same plan.</p>
+      <div class="activity"><button onclick="match('Walk','Aisha','8:10 PM','Al Ain Park')">🚶 Walk</button><button onclick="match('Study','Omar','7:00 PM','ADU Library')">📚 Study</button><button onclick="match('Coffee','Noor','6:30 PM','Coffee Hub')">☕ Coffee</button><button onclick="match('Sports','Khalid','9:00 PM','Community Court')">🏸 Sports</button></div>
+      <div id="match" class="glass soft">Select an activity to find a match.</div>
+      <div class="place"><div class="place-head"><div><h3>🌳 Al Ain Park</h3><p>Community Pulse</p></div><span class="status">Quiet</span></div><div class="pulse"><div>🌳 70% shade</div><div>🪑 Benches free</div><div>🚶 Walking path</div><div>📸 Court busy</div></div></div>
+    </section>
+    <section id="exchange" class="screen">
+      <button class="back" onclick="go('home')">← Home</button><h2>❤️ Community Exchange</h2><p class="soft">A two-way exchange. Everyone gives something. Everyone receives something.</p>
+      <div class="profile"><div class="profile-img">👵</div><div><h3>Fatima, 68</h3><p>Offers cooking lessons. Needs help setting up video calls.</p></div><button onclick="exchange('Fatima')">Match</button></div>
+      <div class="profile"><div class="profile-img">🎓</div><div><h3>Sarah, 20</h3><p>Offers phone help. Wants easy home-cooked meal guidance.</p></div><button onclick="exchange('Sarah')">Match</button></div>
+      <div id="exchangeResult" class="glass soft">Choose a person to create an exchange session.</div>
+    </section>
+  </main>
+  <nav class="bottom">
+    <button onclick="go('home')">🏠<span>Home</span></button><button onclick="go('nourish')">🍳<span>Eat</span></button><button onclick="go('connect')">🚶<span>Connect</span></button><button onclick="go('exchange')">❤️<span>Exchange</span></button>
+  </nav>
+</div>
+<script>
+let selectedRole = 'Guest';
+function selectRole(role){
+  selectedRole = role;
+  document.querySelectorAll('.roles button').forEach(b=>b.style.outline='0');
+  event.target.style.outline='3px solid #b9ffd5';
+}
+function startApp(){
+  document.getElementById('welcomeScreen').style.display='none';
+  document.getElementById('roleText').innerText = 'Welcome, ' + selectedRole + ' 👋';
+}
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function recipe(){document.getElementById('recipe').innerHTML=`<h3>🥗 Balanced Chicken Rice Bowl</h3><p>Made using chicken, rice, egg and tomato.</p><div class="nutri"><div><b>540</b><small>kcal</small></div><div><b>42g</b><small>protein</small></div><div><b>52g</b><small>carbs</small></div><div><b>14g</b><small>fat</small></div></div><p><b>AI Nutrition Score:</b> 8.7/10</p><p>Good for a filling student dinner with high protein and balanced energy.</p>`}
+function ingredient(){document.getElementById('ingredient').innerHTML=`<div class="glass"><b>✅ Match found:</b> Mariam is 0.4 km away and can share one onion between 6–7 PM.</div>`}
+function match(activity,name,time,place){document.getElementById('match').innerHTML=`<h3>✅ ${activity} buddy found</h3><p><b>${name}</b> is also planning ${activity.toLowerCase()} at <b>${time}</b>.</p><p><b>Suggested place:</b> ${place}</p><button class="btn dark">Send join request</button>`}
+function exchange(name){document.getElementById('exchangeResult').innerHTML=`<h3>✅ Exchange session created</h3><p>You matched with <b>${name}</b>.</p><p>Suggested session: cooking knowledge + technology support.</p><button class="btn dark">Confirm session</button>`}
+function restaurants(){
+  document.getElementById('restaurants').innerHTML=`<div class="glass">
+    <h3>🍽️ Healthy Nearby Suggestions</h3>
+    <p><b>Goal:</b> Balanced dinner under 650 kcal</p>
+    <div class="chips"><span>Grilled Chicken Bowl</span><span>Chicken Wrap</span><span>Lentil Soup</span></div>
+    <p><b>Best option:</b> Grilled Chicken Bowl — 520 kcal, high protein, estimated AED 28.</p>
+    <p><b>AI Decision:</b> Cooking is cheaper if you have ingredients. Ordering is recommended only if you are tired or missing most items.</p>
+    <button class="btn dark">Open delivery partner</button>
+  </div>`;
+}
+</script>
+</body>
+</html>
